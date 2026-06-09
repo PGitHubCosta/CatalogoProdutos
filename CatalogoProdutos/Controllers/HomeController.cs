@@ -1,24 +1,21 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using CatalogoProdutos.Models;
+using System.Collections.Generic;
 
-namespace CatalogoProdutos.Controllers;
-
-public class HomeController : Controller
+namespace CatalogoProdutos.Controllers
 {
-    public IActionResult Index()
+    public class HomeController : Controller
     {
-        return View();
-    }
+        
+        public IActionResult Boletim()
+        {
+            
+            List<string> disciplinas = new List<string> { "Matemática", "Português", "História", "Geografia", "Ciências" };
+            List<double> notas = new List<double> { 9.5, 6.8, 8.0, 4.5, 7.2 };
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+            ViewBag.Disciplinas = disciplinas;
+            ViewBag.Notas = notas;
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View();
+        }
     }
 }
