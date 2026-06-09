@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Produtos";
+    var listaNomes = ViewBag.Produtos as List<string> ?? new List<string>();
+    var listaPrecos = ViewBag.Precos as List<double> ?? new List<double>();
+}
+
+<h2>Catálogo de Produtos</h2>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Preço</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < listaNomes.Count; i++)
+        {
+            if (listaPrecos[i] < 100)
+            {
+                <tr style="background-color: lightgreen;">
+                    <td>@(i + 1)</td>
+                    <td>@listaNomes[i]</td>
+                    <td>R$ @listaPrecos[i]</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@listaNomes[i]</td>
+                    <td>R$ @listaPrecos[i]</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<p><strong>Total: @listaNomes.Count produtos</strong></p>
